@@ -100,6 +100,7 @@ void KinematicOdometry::control_callback(const dynamixel_hardware_msgs::msg::Dyn
     const auto right_foot = kinematics_.getRightFootPose();
     const auto support = odometry_.detectSupportFoot(left_foot, right_foot); // 지지발 판단
 
+    /*
     output << "\nLeft sole [m]: "
            << left_foot.translation().transpose()
 
@@ -120,7 +121,13 @@ void KinematicOdometry::control_callback(const dynamixel_hardware_msgs::msg::Dyn
 
 
     output << "\nPinocchio q: " << kinematics_.getQ().transpose();
-    RCLCPP_INFO_THROTTLE( get_logger(), *get_clock(), 500, "%s", output.str().c_str());
+    */
+
+    // 보행 주기에 맞춰서 지지발, 양발의 높이 차 출력
+    RCLCPP_INFO_THROTTLE( get_logger(), *get_clock(), 10,
+    "Support: %s | Height difference: %.2f mm",
+    Odometry::supportFootName(support), (left_foot.translation().z() - right_foot.translation().z()) * 1000.0
+    );
 }
 
 
