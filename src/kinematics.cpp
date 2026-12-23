@@ -88,7 +88,7 @@ const Eigen::VectorXd& Kinematics::getQ() const
     return q_;
 }
  
-// FK 계산
+// 피노키오를 사용한 FK 계산
 void Kinematics::computeForwardKinematics()
 {
     pinocchio::framesForwardKinematics(model_, data_, q_);
