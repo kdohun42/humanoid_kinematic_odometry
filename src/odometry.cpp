@@ -81,6 +81,21 @@ OdometryPose Odometry::getPose() const
     return pose_;
 }
 
+// 실험 시작 시 로봇 좌표계에 대한 상대 위치 (누적 Pose는 그대로 유지)
+OdometryPose Odometry::relativePose(const OdometryPose& origin, const OdometryPose& current)
+{
+    const double dx = current.x - origin.x;
+    const double dy = current.y - origin.y;
+    const double c = std::cos(origin.theta);
+    const double s = std::sin(origin.theta);
+    const double dtheta = current.theta - origin.theta;
+    return {
+        c * dx + s * dy,
+        -s * dx + c * dy,
+        std::atan2(std::sin(dtheta), std::cos(dtheta))
+    };
+}
+
 
 OdometryDelta Odometry::update(
     const pinocchio::SE3& left_foot,

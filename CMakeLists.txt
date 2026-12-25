@@ -8,6 +8,7 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(dynamixel_hardware_msgs REQUIRED)
+find_package(humanoid_interfaces REQUIRED)
 
 find_package(ament_index_cpp REQUIRED)
 find_package(pinocchio REQUIRED)
@@ -23,6 +24,7 @@ target_compile_features(kinematic_odometry PRIVATE cxx_std_17)
 ament_target_dependencies(kinematic_odometry
   rclcpp
   dynamixel_hardware_msgs
+  humanoid_interfaces
   ament_index_cpp
 )
 

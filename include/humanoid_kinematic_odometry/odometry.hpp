@@ -44,6 +44,7 @@ public:
     );
 
     OdometryPose getPose() const;
+    static OdometryPose relativePose(const OdometryPose& origin, const OdometryPose& current);
 
 private:
 
